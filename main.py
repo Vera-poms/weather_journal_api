@@ -4,7 +4,7 @@ from utils import fetch_weather_by_city, replace_weather_id
 
 
 
-app = FastAPI()
+app = FastAPI(title="Weather Journal")
 
 @app.get("/")
 def get_home():

@@ -32,7 +32,8 @@ def fetch_weather_by_city(city: str):
     weather_data = weather_response.json()
 
     return {
-        "city": weather_data["name"],
+        "country": weather_data["sys"]["country"],
+        "city": city,
         "temperature": f"{weather_data["main"]["temp"]}°C",
         "description": weather_data["weather"][0]["description"],
         "date": date.today().strftime("%Y-%m-%d")
