@@ -39,6 +39,11 @@ def fetch_weather_by_city(city: str):
         "date": date.today().strftime("%Y-%m-%d")
     }
 
+def replace_journal_id(journal):
+    journal["id"] = str(journal["_id"])
+    del journal["_id"]
+    return journal
+
 @app.get("/weather/{city}")
 def get_weather_by_city(city: str):
     return fetch_weather_by_city(city)
@@ -54,8 +59,10 @@ def add_user_journal(city: str, note: str):
 
 @app.get("/journal")
 def get_user_journal():
-    journal_entries = list(weather_readings.find())
-    return {"journal_entries": journal_entries}
+    journal_entries = weather_readings.find().to_list()
+    return {
+        "journal_entries": list(map(replace_journal_id, journal_entries))
+    }
 
 
 
